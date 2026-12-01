@@ -1,14 +1,16 @@
 package ru.atnagullova.tasktrackerbackend.service;
 
-import ru.atnagullova.tasktrackerbackend.entity.Task;
+import ru.atnagullova.tasktrackerbackend.dto.task_dto.UpdateTaskDto;
+import ru.atnagullova.tasktrackerbackend.dto.task_dto.CreateTaskDto;
+import ru.atnagullova.tasktrackerbackend.dto.task_dto.TaskResponseDto;
 
 import java.util.List;
 
 public interface TaskService {
 
-    List<Task> findAllTasksByUser_Id(Long id);
+    List<TaskResponseDto> getAllUserTasks();
 
-    void createTask(Task task);
+    TaskResponseDto createTask(CreateTaskDto createTaskDto);
 
-    void deleteTask(Task task);
+    TaskResponseDto updateTask(UpdateTaskDto updateTaskDto);
 }

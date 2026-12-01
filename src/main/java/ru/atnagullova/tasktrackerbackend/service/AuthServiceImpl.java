@@ -1,6 +1,5 @@
 package ru.atnagullova.tasktrackerbackend.service;
 
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -14,13 +13,14 @@ import org.springframework.stereotype.Service;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsServiceImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.jwt.JwtUtil;
-import ru.atnagullova.tasktrackerbackend.dto.JwtAuthDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserCredentialsDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserResponseDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserSignUpDto;
+import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserSignUpDto;
 import ru.atnagullova.tasktrackerbackend.entity.User;
 import ru.atnagullova.tasktrackerbackend.exception.BadDataRequestException;
 import ru.atnagullova.tasktrackerbackend.exception.UsernameAlreadyExistsException;
+import ru.atnagullova.tasktrackerbackend.mapper.UserMapper;
 
 @Service
 @Slf4j
@@ -89,7 +89,7 @@ public class AuthServiceImpl implements AuthService {
 
         CustomUserDetailsImpl userDetails = (CustomUserDetailsImpl) authentication.getPrincipal();
 
-        return new UserResponseDto(userDetails.getId(), userDetails.getUsername());
+        return UserMapper.INSTANCE.toUserResponseDto(userDetails);
 
     }
 }

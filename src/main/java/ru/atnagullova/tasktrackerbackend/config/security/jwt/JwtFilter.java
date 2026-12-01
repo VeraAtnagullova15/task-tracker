@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsServiceImpl;
-import ru.atnagullova.tasktrackerbackend.dto.JwtAuthDto;
+import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
 import ru.atnagullova.tasktrackerbackend.exception.InvalidJwtException;
 
 import java.io.IOException;

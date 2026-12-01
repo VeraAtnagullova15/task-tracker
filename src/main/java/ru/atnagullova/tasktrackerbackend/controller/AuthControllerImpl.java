@@ -4,10 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ru.atnagullova.tasktrackerbackend.dto.JwtAuthDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserCredentialsDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserResponseDto;
-import ru.atnagullova.tasktrackerbackend.dto.UserSignUpDto;
+import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
+import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserSignUpDto;
 import ru.atnagullova.tasktrackerbackend.service.AuthService;
 
 @RestController

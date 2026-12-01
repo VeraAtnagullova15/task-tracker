@@ -1,9 +1,15 @@
 package ru.atnagullova.tasktrackerbackend.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tasks")
+@Getter
+@Setter
 public class Task {
 
     @Id
@@ -20,7 +26,10 @@ public class Task {
     @Column(name = "done", nullable = false)
     private boolean done;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @Column(name = "when_task_done")
+    private LocalDateTime whenTaskDone;
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 

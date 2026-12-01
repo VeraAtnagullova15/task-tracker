@@ -1,0 +1,2 @@
+ALTER TABLE tasks
+ADD COLUMN when_task_done TIMESTAMP;
