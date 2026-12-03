@@ -32,8 +32,4 @@ public class AuthControllerImpl implements AuthController {
         return ResponseEntity.ok(authService.getCurrentUser());
     }
 
-    @GetMapping("/secured")
-    public String secured() {
-        return "Secured";
-    }
 }

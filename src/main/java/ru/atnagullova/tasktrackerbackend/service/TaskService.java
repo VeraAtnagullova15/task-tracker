@@ -12,5 +12,5 @@ public interface TaskService {
 
     TaskResponseDto createTask(CreateTaskDto createTaskDto);
 
-    TaskResponseDto updateTask(UpdateTaskDto updateTaskDto);
+    TaskResponseDto updateTask(long id, UpdateTaskDto updateTaskDto);
 }

@@ -1,6 +1,7 @@
 package ru.atnagullova.tasktrackerbackend.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 import ru.atnagullova.tasktrackerbackend.dto.task_dto.CreateTaskDto;
 import ru.atnagullova.tasktrackerbackend.dto.task_dto.TaskResponseDto;
