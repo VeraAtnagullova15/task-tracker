@@ -18,5 +18,9 @@ public interface TaskMapper {
 
     List<TaskResponseDto> toListTaskResponseDto(List<Task> tasks);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "done", constant = "false")
+    @Mapping(target = "whenTaskDone", ignore = true)
+    @Mapping(target = "user", ignore = true)
     Task toTask(CreateTaskDto createTaskDto);
 }

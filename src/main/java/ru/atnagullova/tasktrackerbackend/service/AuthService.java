@@ -1,5 +1,6 @@
 package ru.atnagullova.tasktrackerbackend.service;
 
+import org.springframework.security.core.Authentication;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
@@ -11,7 +12,7 @@ public interface AuthService {
 
     JwtAuthDto signIn(UserCredentialsDto userCredentialsDto);
 
-    UserResponseDto getCurrentUser();
+    UserResponseDto getCurrentUser(Authentication authentication);
 
 
 }

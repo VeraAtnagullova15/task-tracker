@@ -1,4 +1,12 @@
 package ru.atnagullova.tasktrackerbackend.dto.user_dto;
 
-public record UserCredentialsDto(String email, String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record UserCredentialsDto(
+
+        @NotBlank
+        String email,
+
+        @NotBlank
+        String password) {
 }

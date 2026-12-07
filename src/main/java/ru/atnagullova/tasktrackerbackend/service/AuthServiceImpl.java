@@ -2,6 +2,7 @@ package ru.atnagullova.tasktrackerbackend.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -83,9 +84,13 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public UserResponseDto getCurrentUser() {
+    public UserResponseDto getCurrentUser(Authentication authentication) {
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication.getPrincipal()instanceof AnonymousAuthenticationToken) {
+            throw new UsernameNotFoundException("User is not authenticated");
+        }
 
         CustomUserDetailsImpl userDetails = (CustomUserDetailsImpl) authentication.getPrincipal();
 

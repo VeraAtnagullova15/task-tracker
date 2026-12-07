@@ -14,7 +14,6 @@ public class CustomUserDetailsImpl implements UserDetails, Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @Getter
     private Long id;
     private String email;
     private String password;
@@ -40,5 +39,7 @@ public class CustomUserDetailsImpl implements UserDetails, Serializable {
         return email;
     }
 
-
+    public Long getId() {
+        return id;
+    }
 }

@@ -17,7 +17,7 @@ public class Task {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "header", nullable = false)
+    @Column(name = "header", nullable = false, length = 255)
     private String header;
 
     @Column(name = "description")

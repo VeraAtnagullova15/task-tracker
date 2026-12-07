@@ -1,8 +1,9 @@
 package ru.atnagullova.tasktrackerbackend.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.RestController;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
@@ -17,19 +18,28 @@ public class AuthControllerImpl implements AuthController {
     private final AuthService authService;
 
     @Override
-    public ResponseEntity<JwtAuthDto> signUp(UserSignUpDto signUpDto) {
+    public ResponseEntity<Void> signUp(UserSignUpDto signUpDto) {
 
-        return ResponseEntity.ok(authService.signUp(signUpDto));
+        HttpHeaders headers = new HttpHeaders();
+        JwtAuthDto jwtAuthDto = authService.signUp(signUpDto);
+        headers.set(HttpHeaders.AUTHORIZATION, "Bearer " + jwtAuthDto.token());
+
+        return ResponseEntity.ok().headers(headers).build();
     }
 
     @Override
-    public ResponseEntity<JwtAuthDto> signIn(UserCredentialsDto userCredentialsDto) {
-        return ResponseEntity.ok(authService.signIn(userCredentialsDto));
+    public ResponseEntity<Void> signIn(UserCredentialsDto userCredentialsDto) {
+
+        HttpHeaders headers = new HttpHeaders();
+        JwtAuthDto jwtAuthDto = authService.signIn(userCredentialsDto);
+        headers.set(HttpHeaders.AUTHORIZATION, "Bearer " + jwtAuthDto.token());
+
+        return ResponseEntity.ok().headers(headers).build();
     }
 
     @Override
-    public ResponseEntity<UserResponseDto> getCurrentUser() {
-        return ResponseEntity.ok(authService.getCurrentUser());
+    public ResponseEntity<UserResponseDto> getCurrentUser(Authentication authentication) {
+        return ResponseEntity.ok(authService.getCurrentUser(authentication));
     }
 
 }
