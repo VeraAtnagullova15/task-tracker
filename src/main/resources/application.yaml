@@ -19,6 +19,16 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    producer:
+      bootstrap-servers:
+        - localhost:9092
+        - localhost:9094
+        - localhost:9096
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+    topic: ${KAFKA_TOPIC}
 
 
 
@@ -28,4 +38,5 @@ server:
 jwt:
   secret: ${JWT_SECRET}
   lifetime: 90
+
 

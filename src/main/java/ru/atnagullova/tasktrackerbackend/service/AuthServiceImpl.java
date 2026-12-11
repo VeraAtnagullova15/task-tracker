@@ -11,9 +11,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsServiceImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.jwt.JwtUtil;
+import ru.atnagullova.tasktrackerbackend.dto.UserSignUpEvent;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
@@ -33,7 +35,9 @@ public class AuthServiceImpl implements AuthService {
     private final CustomUserDetailsServiceImpl userDetailsService;
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
+    private final KafkaProducerService kafkaProducerService;
 
+    @Transactional
     @Override
     public JwtAuthDto signUp(UserSignUpDto signUpDto) {
 
@@ -46,6 +50,10 @@ public class AuthServiceImpl implements AuthService {
 
         User user = new User(signUpDto.email(), passwordEncoder.encode(signUpDto.password()));
         userService.save(user);
+
+        UserSignUpEvent event = new UserSignUpEvent(signUpDto.email(), "Welcome to Task-Tracker",
+                "Welcome " + signUpDto.email());
+        kafkaProducerService.sendUserSignUpEvent(event);
 
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
@@ -66,8 +74,6 @@ public class AuthServiceImpl implements AuthService {
         if (userService.findByEmail(userCredentialsDto.email()).isEmpty()) {
             throw new UsernameNotFoundException("User not found");
         }
-
-        User user = userService.findByEmail(userCredentialsDto.email()).get();
 
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
