@@ -6,10 +6,7 @@ spring:
 
   kafka:
     consumer:
-      bootstrap-servers:
-        - localhost:9092
-        - localhost:9094
-        - localhost:9096
+      bootstrap-servers: localhost:9092, localhost:9094, localhost:9096
       group-id: task-tracker-events
       properties:
         spring.json.trusted.packages: ru.atnagullova.kafka_event

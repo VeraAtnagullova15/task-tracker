@@ -21,13 +21,10 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
   kafka:
     producer:
-      bootstrap-servers:
-        - localhost:9092
-        - localhost:9094
-        - localhost:9096
+      bootstrap-servers: localhost:9092, localhost:9094, localhost:9096
       acks: all
       properties:
-        delivery.timeout: 30000
+        delivery.timeout.ms: 30000
         linger.ms: 0
         request.timeout.ms: 5000
     topic: ${KAFKA_TOPIC}

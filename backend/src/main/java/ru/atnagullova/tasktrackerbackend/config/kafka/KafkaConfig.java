@@ -31,7 +31,7 @@ public class KafkaConfig {
     public NewTopic createTopic() {
         return TopicBuilder.name(topic)
                 .partitions(3)
-                .replicas(3)
+                .replicas(2)
                 .configs(Map.of("min.insync.replicas", "2"))
                 .build();
     }
@@ -45,7 +45,7 @@ public class KafkaConfig {
         configs.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JacksonJsonSerializer.class);
         configs.put(ProducerConfig.ACKS_CONFIG, environment.getProperty("spring.kafka.producer.acks"));
         configs.put(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG,
-                environment.getProperty("spring.kafka.producer.properties.delivery.timeout"));
+                environment.getProperty("spring.kafka.producer.properties.delivery.timeout.ms"));
         configs.put(ProducerConfig.LINGER_MS_CONFIG,
                 environment.getProperty("spring.kafka.producer.properties.linger.ms"));
         configs.put(ProducerConfig.REQUEST_TIMEOUT_MS_CONFIG,
@@ -60,6 +60,7 @@ public class KafkaConfig {
         return new DefaultKafkaProducerFactory<>(producerConfigs());
     }
 
+    @Bean
     public KafkaTemplate<String, UserSignUpEvent> kafkaTemplate() {
         return new KafkaTemplate<String, UserSignUpEvent>(producerFactory());
     }
