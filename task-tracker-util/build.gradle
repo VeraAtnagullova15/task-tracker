@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'ru.atnagullova'
+version = '1.0-SNAPSHOT'
+description = 'task-tracker-util'
+
+repositories {
+    mavenCentral()
+}

@@ -1,4 +1,4 @@
-package ru.atnagullova.tasktrackerbackend.dto;
+package ru.atnagullova.kafka_event;
 
 public record UserSignUpEvent(String email, String title, String text) {
 }
