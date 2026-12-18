@@ -1,6 +1,6 @@
 spring:
   config:
-    import: optional:file:../.env[.properties]
+    import: optional:file:../../.env[.properties]
   application:
     name: task-trascker-email-sender
 
@@ -10,9 +10,9 @@ spring:
         - localhost:9092
         - localhost:9094
         - localhost:9096
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-
+      group-id: task-tracker-events
+      properties:
+        spring.json.trusted.packages: ru.atnagullova.kafka_event
     topic: ${KAFKA_TOPIC}
 
 server:

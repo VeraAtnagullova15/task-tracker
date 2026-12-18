@@ -25,9 +25,11 @@ spring:
         - localhost:9092
         - localhost:9094
         - localhost:9096
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: all
+      properties:
+        delivery.timeout: 30000
+        linger.ms: 0
+        request.timeout.ms: 5000
     topic: ${KAFKA_TOPIC}
 
 
