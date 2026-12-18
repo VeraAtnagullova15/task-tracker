@@ -1,3 +1,19 @@
 spring:
+  config:
+    import: optional:file:../.env[.properties]
   application:
     name: task-trascker-email-sender
+
+  kafka:
+    consumer:
+      bootstrap-servers:
+        - localhost:9092
+        - localhost:9094
+        - localhost:9096
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+    topic: ${KAFKA_TOPIC}
+
+server:
+  port: 0

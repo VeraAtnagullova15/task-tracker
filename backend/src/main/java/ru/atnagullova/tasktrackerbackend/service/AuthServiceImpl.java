@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsServiceImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.jwt.JwtUtil;
-import ru.atnagullova.tasktrackerbackend.dto.UserSignUpEvent;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
@@ -23,6 +22,7 @@ import ru.atnagullova.tasktrackerbackend.entity.User;
 import ru.atnagullova.tasktrackerbackend.exception.BadDataRequestException;
 import ru.atnagullova.tasktrackerbackend.exception.UsernameAlreadyExistsException;
 import ru.atnagullova.tasktrackerbackend.mapper.UserMapper;
+import ru.atnagullova.kafka_event.UserSignUpEvent;
 
 @Service
 @Slf4j
