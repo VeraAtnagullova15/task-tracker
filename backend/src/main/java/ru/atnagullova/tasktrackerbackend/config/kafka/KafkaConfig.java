@@ -36,6 +36,15 @@ public class KafkaConfig {
                 .build();
     }
 
+    @Bean
+    public NewTopic createTopicDlt() {
+        return TopicBuilder.name(topic + "-dlt")
+                .partitions(3)
+                .replicas(2)
+                .configs(Map.of("min.insync.replicas", "2"))
+                .build();
+    }
+
     public Map<String, Object> producerConfigs() {
         Map<String, Object> configs = new HashMap<>();
 
