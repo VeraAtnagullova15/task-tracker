@@ -5,12 +5,26 @@ spring:
     name: task-trascker-email-sender
 
   kafka:
+    producer:
+      bootstrap-servers: localhost:9092, localhost:9094, localhost:9096
     consumer:
       bootstrap-servers: localhost:9092, localhost:9094, localhost:9096
       group-id: task-tracker-events
       properties:
         spring.json.trusted.packages: ru.atnagullova.kafka_event
     topic: ${KAFKA_TOPIC}
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
   port: 0
