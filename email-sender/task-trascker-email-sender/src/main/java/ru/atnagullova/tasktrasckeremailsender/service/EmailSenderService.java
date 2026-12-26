@@ -13,7 +13,7 @@ public class EmailSenderService {
 
     private final JavaMailSender javaMailSender;
     @Value(value = "${MAIL_FROM_ADDRESS}")
-    String fromAddress;
+    private String fromAddress;
 
 
     public void sendEmail(EmailToSendDto email) {
