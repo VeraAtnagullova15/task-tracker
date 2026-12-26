@@ -1,6 +1,6 @@
 package ru.atnagullova.tasktrasckeremailsender.event_handler;
 
-import exception.RetryableException;
+import ru.atnagullova.tasktrackerutil.exception.RetryableException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaHandler;
@@ -14,12 +14,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
-import ru.atnagullova.kafka_event.UserSignUpEvent;
+import ru.atnagullova.tasktrackerutil.kafka_event.UserSignUpEvent;
 import ru.atnagullova.tasktrasckeremailsender.dto.EmailToSendDto;
 import ru.atnagullova.tasktrasckeremailsender.service.EmailSenderService;
-
-import java.net.ConnectException;
-import java.net.SocketTimeoutException;
 
 @Component
 @KafkaListener(topics = "${KAFKA_TOPIC}")

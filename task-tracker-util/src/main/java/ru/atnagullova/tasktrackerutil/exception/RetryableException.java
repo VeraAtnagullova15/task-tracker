@@ -1,4 +1,4 @@
-package exception;
+package ru.atnagullova.tasktrackerutil.exception;
 
 public class RetryableException extends RuntimeException {
     public RetryableException(Throwable cause) {
