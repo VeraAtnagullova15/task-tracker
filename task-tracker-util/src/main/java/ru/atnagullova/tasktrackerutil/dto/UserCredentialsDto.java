@@ -1,4 +1,4 @@
-package ru.atnagullova.tasktrackerbackend.dto.user_dto;
+package ru.atnagullova.tasktrackerutil.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

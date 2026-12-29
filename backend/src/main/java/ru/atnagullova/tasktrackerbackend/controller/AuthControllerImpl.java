@@ -6,10 +6,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.RestController;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
-import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserSignUpDto;
 import ru.atnagullova.tasktrackerbackend.service.AuthService;
+import ru.atnagullova.tasktrackerutil.dto.UserCredentialsDto;
 
 @RestController
 @RequiredArgsConstructor

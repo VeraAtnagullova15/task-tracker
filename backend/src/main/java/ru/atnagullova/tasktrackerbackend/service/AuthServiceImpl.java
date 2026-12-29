@@ -15,13 +15,13 @@ import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.CustomUserDetailsServiceImpl;
 import ru.atnagullova.tasktrackerbackend.config.security.jwt.JwtUtil;
 import ru.atnagullova.tasktrackerbackend.dto.jwt_dto.JwtAuthDto;
-import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserResponseDto;
 import ru.atnagullova.tasktrackerbackend.dto.user_dto.UserSignUpDto;
 import ru.atnagullova.tasktrackerbackend.entity.User;
 import ru.atnagullova.tasktrackerbackend.exception.BadDataRequestException;
 import ru.atnagullova.tasktrackerbackend.exception.UsernameAlreadyExistsException;
 import ru.atnagullova.tasktrackerbackend.mapper.UserMapper;
+import ru.atnagullova.tasktrackerutil.dto.UserCredentialsDto;
 import ru.atnagullova.tasktrackerutil.kafka_event.UserSignUpEvent;
 
 @Service
