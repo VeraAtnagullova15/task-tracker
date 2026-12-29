@@ -31,7 +31,8 @@ public class TaskControllerImpl implements TaskController {
     }
 
     @Override
-    public ResponseEntity<TaskResponseDto> updateTask(Authentication authentication, String id, UpdateTaskDto updateTaskDto) {
+    public ResponseEntity<TaskResponseDto> updateTask(Authentication authentication, String id,
+                                                      UpdateTaskDto updateTaskDto) {
         return ResponseEntity.ok(taskService.updateTask(authentication, id, updateTaskDto));
     }
 

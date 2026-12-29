@@ -1,7 +1,6 @@
 package ru.atnagullova.tasktrackerbackend.service;
 
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -27,10 +26,14 @@ public class ReportServiceImpl implements ReportService {
     private final TaskRepository taskRepository;
 
     @Override
-    public UserReportPageResponseDto getReport(LocalDateTime from, LocalDateTime to, Pageable pageable) {
+    public UserReportPageResponseDto getDailyReport(LocalDateTime from, LocalDateTime to, Pageable pageable) {
 
         Page<User> users = userRepository.findAll(pageable);
         List<Long> userIds = getUserIds(users);
+
+        if (userIds.isEmpty()) {
+            return new UserReportPageResponseDto(List.of(), users.getTotalPages(), users.isLast());
+        }
 
         List<Task> tasks = taskRepository.findTasksForReport(userIds, from, to);
         Map<Long, List<TaskReportResponseDto>> completedTasks = new HashMap<>();
@@ -53,7 +56,7 @@ public class ReportServiceImpl implements ReportService {
         return new UserReportPageResponseDto(userReports, users.getTotalPages(), users.isLast());
     }
 
-    private @NonNull List<UserReportResponseDto> createUserReports(Page<User> users, Map<Long, List<TaskReportResponseDto>> completedTasks, Map<Long, List<TaskReportResponseDto>> uncompletedTasks) {
+    private List<UserReportResponseDto> createUserReports(Page<User> users, Map<Long, List<TaskReportResponseDto>> completedTasks, Map<Long, List<TaskReportResponseDto>> uncompletedTasks) {
         List<UserReportResponseDto> userReports = new ArrayList<>();
         for (User user : users) {
             List<TaskReportResponseDto> completed = completedTasks.getOrDefault(user.getId(), new ArrayList<>());
@@ -66,7 +69,7 @@ public class ReportServiceImpl implements ReportService {
         return userReports;
     }
 
-    private @NonNull List<Long> getUserIds(Page<User> users) {
+    private List<Long> getUserIds(Page<User> users) {
         List<Long> userIds = new ArrayList<>();
         for (User user : users) {
             userIds.add(user.getId());
