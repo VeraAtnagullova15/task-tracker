@@ -22,7 +22,7 @@ import ru.atnagullova.tasktrackerbackend.entity.User;
 import ru.atnagullova.tasktrackerbackend.exception.BadDataRequestException;
 import ru.atnagullova.tasktrackerbackend.exception.UsernameAlreadyExistsException;
 import ru.atnagullova.tasktrackerbackend.mapper.UserMapper;
-import ru.atnagullova.kafka_event.UserSignUpEvent;
+import ru.atnagullova.tasktrackerutil.kafka_event.UserSignUpEvent;
 
 @Service
 @Slf4j
