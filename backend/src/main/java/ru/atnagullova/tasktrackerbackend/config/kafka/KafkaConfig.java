@@ -13,7 +13,7 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
 import org.springframework.kafka.support.serializer.JacksonJsonSerializer;
-import ru.atnagullova.kafka_event.UserSignUpEvent;
+import ru.atnagullova.tasktrackerutil.kafka_event.UserSignUpEvent;
 
 import java.util.HashMap;
 import java.util.Map;

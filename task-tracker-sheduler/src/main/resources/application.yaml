@@ -1,3 +1,10 @@
 spring:
+  config:
+    import: optional:file:../.env[.properties]
   application:
     name: task-tracker-sheduler
+
+backend:
+  base-url: ${BASE_BACKEND_URL}
+server:
+  port: 0
