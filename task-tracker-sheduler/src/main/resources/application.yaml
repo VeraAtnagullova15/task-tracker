@@ -4,7 +4,12 @@ spring:
   application:
     name: task-tracker-sheduler
 
+scheduler:
+  email: ${SCHEDULER_ADMIN_EMAIL}
+  password: ${SCHEDULER_ADMIN_PASSWORD}
+
 backend:
   base-url: ${BASE_BACKEND_URL}
 server:
   port: 0
+
